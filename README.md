@@ -2,7 +2,7 @@
 
 ## Description
 This project is a simple store database built with SQLite.
-It includes manufacturers, products, customers, orders, and order items.
+It includes manufacturers, products, customers, orders, order items, and categories.
 
 ## Technologies
 - SQLite
@@ -16,6 +16,7 @@ The database contains the following tables:
 - customers
 - orders
 - order_items
+- categories
 
 ## Features
 - Relational database design
@@ -36,7 +37,8 @@ This project includes queries for:
 - customer orders
 - order totals
 - most popular products
-- revenue by product
+- revenue by product, category
+- customer activity
 
 ## Goal
 The goal of this project is to practice relational database design and SQL querying in a realistic store scenario.

@@ -53,3 +53,11 @@ VALUES
     (6, 3, 2, 1.5),
     (7, 5, 1.2, 1.8),
     (7, 2, 4, 0.8);
+
+INSERT INTO Categories (name)
+VALUES
+    ('Dairy'),
+    ('Fruits'),
+    ('Bakery'),
+    ('Beverages'),
+    ('Snacks');

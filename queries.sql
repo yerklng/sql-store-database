@@ -102,3 +102,48 @@ JOIN products
     ON order_items.product_id = products.id
 GROUP BY products.id, products.name
 ORDER BY total_revenue DESC;
+
+-- Get products with their categories
+SELECT 
+    products.name AS product_name,
+    products.price,
+    categories.name AS category
+FROM products
+JOIN categories
+    ON products.category_id = categories.id;
+
+-- Count products per category
+SELECT 
+    categories.name AS category,
+    COUNT(products.id) AS product_count
+FROM categories
+LEFT JOIN products
+ON products.category_id = categories.id
+GROUP BY categories.id, categories.name;
+
+-- Most popular categories by quantity sold
+SELECT 
+    categories.name AS category,
+    SUM(order_items.quantity) AS total_sold
+FROM order_items
+JOIN products ON order_items.product_id = products.id
+JOIN categories ON products.category_id = categories.id
+GROUP BY categories.id, categories.name
+ORDER BY total_sold DESC;
+
+-- Find 'completed' orders
+SELECT *
+FROM orders
+WHERE status = 'completed';
+
+-- Find revenue by completed orders
+SELECT 
+    SUM(order_items.quantity * order_items.price_at_purchase) AS revenue
+FROM order_items
+JOIN orders ON order_items.order_id = orders.id
+WHERE orders.status = 'completed';
+
+-- Find goods that are not enough
+SELECT name, stock_quantity
+FROM products
+WHERE stock_quantity < 50;
